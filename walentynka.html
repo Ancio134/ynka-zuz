@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dla Zuzi ❤️</title>
+    <style>
+        body {
+            background-color: #ffe6f2; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 5px solid #ff99cc;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .emoji {
+            font-size: 50px;
+            margin: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff4d94;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #ccc;
+            color: white;
+            cursor: default; 
+        }
+
+        #successMessage {
+            display: none;
+        }
+
+      
+        .heart {
+            position: absolute;
+            color: #ff99cc;
+            font-size: 20px;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="emoji">🌸 🧸 🌷</div>
+        <h1>Zuz czy zostaniesz moją Walentynką?</h1>
+        <div class="emoji">💖 ✨ 🎀</div>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="accept()">TAK!</button>
+            <button id="noBtn" onclick="doNothing()">NIE</button>
+        </div>
+    </div>
+
+    <div class="container" id="successMessage">
+        <h1>TAAAAAAAK! ❤️</h1>
+        <p style="font-size: 1.5rem; color: #d63384;">Kocham cie mocnooooooooooo!</p>
+        <div class="emoji">🥳 💃 🎶 💍</div>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWpteDF5aTUyeDI1Nmh0ZHNnaHVkMTlqYTkxYzhmZTYzcXVlYmJoayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/08uBcURaMq6vA93TGc/giphy.gif" width="200" alt="67">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTRpY3Bsb3dhcXdlMndpaHdleXJyODV5a3A1aTYwM2hiaW1hMm00dSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/auGFCmg6rM0eI/giphy.gif" width="200" alt="buziaki">
+        
+        
+        <audio id="loveSong" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+    </div>
+
+    <div id="player" style="display:none"></div>
+
+<script>
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var player;
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            height: '0',
+            width: '0',
+            videoId: 'mS_6VpS00S0', 
+            playerVars: {
+                'autoplay': 0,
+                'controls': 0
+            }
+        });
+    }
+
+  
+    function accept() {
+        document.getElementById('mainCard').style.display = 'none';
+        document.getElementById('successMessage').style.display = 'block';
+        
+     
+        if (player && player.playVideo) {
+            player.playVideo();
+        }
+
+      
+        for(let i=0; i<50; i++) {
+            setTimeout(createHeart, i * 50);
+        }
+    }
+
+   
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    function doNothing() {}
+</script>
+</body>
+</html>
